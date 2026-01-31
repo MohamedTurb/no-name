@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Love Story ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0b1020;
+  --card:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.18);
+  --accent:#ff5fa2;
+  --text:#fff;
+}
+body.light{
+  --bg:#fff0f6;
+  --card:#ffffff;
+  --border:#ffd6e7;
+  --text:#2b2b2b;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, Arial;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  cursor:none;
+  overflow-x:hidden;
+}
+.custom-cursor{
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  font-size:20px;
+  transform:translate(-50%,-50%);
+  animation:float 2s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translate(-50%,-50%) translateY(0px);}
+  50%{transform:translate(-50%,-50%) translateY(-10px);}
+}
+.hearts-container{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+.floating-heart{
+  position:absolute;
+  font-size:20px;
+  animation:rise 15s linear infinite;
+  opacity:0.6;
+}
+@keyframes rise{
+  0%{
+    transform:translateY(100vh) rotate(0deg);
+    opacity:0.6;
+  }
+  100%{
+    transform:translateY(-100px) rotate(360deg);
+    opacity:0;
+  }
+}
+.container{
+  max-width:900px;
+  width:100%;
+  position:relative;
+  z-index:2;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:20px;
+}
+h1,h2{margin-top:0}
+.center{text-align:center}
+
+.counter{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.box{
+  padding:16px;
+  border-radius:16px;
+  background:rgba(0,0,0,.2);
+  border:1px solid var(--border);
+  text-align:center;
+}
+.num{font-size:32px;font-weight:700}
+
+.progress{
+  height:10px;
+  background:rgba(0,0,0,.2);
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:16px;
+}
+.fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff5fa2,#7c3aed);
+}
+
+.timeline div{
+  margin-bottom:10px;
+  padding-left:10px;
+  border-left:3px solid var(--accent);
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:10px;
+}
+.gallery img{
+  width:100%;
+  border-radius:12px;
+}
+
+button{
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+}
+
+.secret{
+  display:none;
+  font-size:18px;
+  color:var(--accent);
+}
+
+footer{
+  text-align:center;
+  opacity:.8;
+  margin-top:10px;
+}
+
+.login-screen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.login-screen.fade-out{
+  opacity:0;
+  transform:scale(0.9);
+}
+.login-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:40px;
+  text-align:center;
+  max-width:400px;
+  width:90%;
+  animation:slideIn 0.6s ease;
+}
+@keyframes slideIn{
+  from{
+    opacity:0;
+    transform:translateY(-30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.login-box h2{
+  margin-bottom:20px;
+}
+.login-box input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+  color:var(--text);
+  font-size:16px;
+  margin-bottom:16px;
+}
+.login-box button{
+  width:100%;
+  padding:12px;
+  background:var(--accent);
+  color:white;
+  font-weight:bold;
+  border:none;
+}
+.error-msg{
+  color:#ff4444;
+  margin-top:10px;
+  display:none;
+}
+.main-content{
+  display:none;
+  animation:fadeInContent 1s ease;
+}
+@keyframes fadeInContent{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.slider-container{
+  position:relative;
+  width:100%;
+  height:300px;
+  overflow:hidden;
+  border-radius:16px;
+}
+.slider{
+  display:flex;
+  transition:transform 0.5s ease;
+  height:100%;
+}
+.slide{
+  min-width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.slide img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:12px;
+}
+.slider-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,0.3);
+  border:none;
+  color:white;
+  font-size:24px;
+  padding:10px 15px;
+  cursor:pointer;
+  border-radius:50%;
+  z-index:10;
+}
+.slider-btn:hover{
+  background:rgba(255,255,255,0.5);
+}
+.prev{left:10px;}
+.next{right:10px;}
+.slider-dots{
+  text-align:center;
+  margin-top:10px;
+}
+.dot{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  margin:0 5px;
+  cursor:pointer;
+}
+.dot.active{
+  background:var(--accent);
+}
+/* Responsive adjustments */
+@media (max-width:800px){
+  body{padding:12px}
+  .counter{grid-template-columns:repeat(2,1fr);gap:8px}
+  .num{font-size:24px}
+  .slider-container{height:40vh}
+  .login-box{padding:20px}
+  .card{padding:16px}
+}
+@media (max-width:480px){
+  .counter{grid-template-columns:1fr;gap:8px}
+  .num{font-size:22px}
+  .box{padding:12px}
+  .slider-container{height:30vh}
+  .slider-btn{font-size:20px;padding:8px}
+  .custom-cursor{display:none}
+  .hearts-container{display:none}
+  body{cursor:auto}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts-container" id="heartsContainer"></div>
+<div class="custom-cursor" id="customCursor">❤️</div>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h2>🔒 Enter Password</h2>
+    <p>Enter the password to view our love story</p>
+    <input type="password" id="passwordInput" placeholder="Password" onkeypress="if(event.key==='Enter') checkPassword()">
+    <button onclick="checkPassword()">Unlock ❤️</button>
+    <p class="error-msg" id="errorMsg">❌ Wrong password. Try again!</p>
+  </div>
+</div>
+
+<div class="container main-content" id="mainContent">
+
+<!-- EDIT ME -->
+<script>
+const YOUR_NAME="Turbo";
+const HER_NAME="My Love";
+const START_DATE="2026-01-31T00:00:00";
+const TARGET_DATE="2026-03-17T00:00:00";
+</script>
+
+<div class="card center">
+<h1>❤️ Our Love Countdown ❤️</h1>
+<p id="dailyMsg"></p>
+
+<div class="counter">
+  <div class="box"><div class="num" id="d"></div>Days</div>
+  <div class="box"><div class="num" id="h"></div>Hours</div>
+  <div class="box"><div class="num" id="m"></div>Minutes</div>
+  <div class="box"><div class="num" id="s"></div>Seconds</div>
+</div>
+
+<div class="progress"><div class="fill" id="bar"></div></div>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h2>💖 Our Journey</h2>
+<div class="timeline">
+  <div>✨ The day we met</div>
+  <div>☕ First time together</div>
+  <div>🤍 Hard days we survived</div>
+  <div>🌙 Late night talks</div>
+  <div>♾️ More memories waiting</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📸 Memories</h2>
+<div class="slider-container">
+  <div class="slider" id="slider">
+    <div class="slide"><img src="1%20(1).jpg" alt="Memory 1"></div>
+    <div class="slide"><img src="1%20(10).jpg" alt="Memory 10"></div>
+    <div class="slide"><img src="1%20(11).jpg" alt="Memory 11"></div>
+    <div class="slide"><img src="1%20(12).jpg" alt="Memory 12"></div>
+    <div class="slide"><img src="1%20(13).jpg" alt="Memory 13"></div>
+    <div class="slide"><img src="1%20(14).jpg" alt="Memory 14"></div>
+    <div class="slide"><img src="1%20(15).jpg" alt="Memory 15"></div>
+    <div class="slide"><img src="1%20(16).jpg" alt="Memory 16"></div>
+    <div class="slide"><img src="1%20(17).jpg" alt="Memory 17"></div>
+    <div class="slide"><img src="1%20(18).jpg" alt="Memory 18"></div>
+    <div class="slide"><img src="1%20(19).jpg" alt="Memory 19"></div>
+    <div class="slide"><img src="1%20(2).jpg" alt="Memory 2"></div>
+    <div class="slide"><img src="1%20(20).jpg" alt="Memory 20"></div>
+    <div class="slide"><img src="1%20(21).jpg" alt="Memory 21"></div>
+    <div class="slide"><img src="1%20(22).jpg" alt="Memory 22"></div>
+    <div class="slide"><img src="1%20(23).jpg" alt="Memory 23"></div>
+    <div class="slide"><img src="1%20(24).jpg" alt="Memory 24"></div>
+    <div class="slide"><img src="1%20(25).jpg" alt="Memory 25"></div>
+    <div class="slide"><img src="1%20(26).jpg" alt="Memory 26"></div>
+    <div class="slide"><img src="1%20(27).jpg" alt="Memory 27"></div>
+    <div class="slide"><img src="1%20(28).jpg" alt="Memory 28"></div>
+    <div class="slide"><img src="1%20(29).jpg" alt="Memory 29"></div>
+    <div class="slide"><img src="1%20(3).jpg" alt="Memory 3"></div>
+    <div class="slide"><img src="1%20(30).jpg" alt="Memory 30"></div>
+    <div class="slide"><img src="1%20(31).jpg" alt="Memory 31"></div>
+    <div class="slide"><img src="1%20(32).jpg" alt="Memory 32"></div>
+    <div class="slide"><img src="1%20(33).jpg" alt="Memory 33"></div>
+    <div class="slide"><img src="1%20(34).jpg" alt="Memory 34"></div>
+    <div class="slide"><img src="1%20(35).jpg" alt="Memory 35"></div>
+    <div class="slide"><img src="1%20(4).jpg" alt="Memory 4"></div>
+    <div class="slide"><img src="1%20(5).jpg" alt="Memory 5"></div>
+    <div class="slide"><img src="1%20(6).jpg" alt="Memory 6"></div>
+    <div class="slide"><img src="1%20(7).jpg" alt="Memory 7"></div>
+    <div class="slide"><img src="1%20(8).jpg" alt="Memory 8"></div>
+    <div class="slide"><img src="1%20(9).jpg" alt="Memory 9"></div>
+  </div>
+  <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+  <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+</div>
+<div class="slider-dots" id="sliderDots"></div>
+</div>
+
+<div class="card center">
+<h2>🎶 Our Song</h2>
+<audio id="song" src="/01. Amarain.mp3"></audio>
+<button onclick="toggleMusic()">Play / Pause</button>
+</div>
+
+<div class="card center">
+<h2>🎁 Secret Message</h2>
+<p id="locked">This message will open on our anniversary…</p>
+<p class="secret" id="secretMsg">
+لو بتقري الكلام ده، يبقى عدينا سنة… ولسه بختارك كل يوم ❤️
+</p>
+</div>
+
+<div class="card center">
+<button onclick="toggleTheme()">🌗 Change Mood</button>
+</div>
+
+<footer>
+Made with love by <b>Turbo</b> — only for you ❤️
+</footer>
+
+</div>
+
+<script>
+// Password protection
+const CORRECT_PASSWORD = "17-3-2024"; // Change this to your desired password
+
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value;
+  const errorMsg = document.getElementById("errorMsg");
+  const loginScreen = document.getElementById("loginScreen");
+  
+  if (input === CORRECT_PASSWORD) {
+    loginScreen.classList.add("fade-out");
+    setTimeout(() => {
+      loginScreen.style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+    }, 800);
+    errorMsg.style.display = "none";
+  } else {
+    errorMsg.style.display = "block";
+    document.getElementById("passwordInput").value = "";
+  }
+}
+
+const start=new Date(START_DATE);
+const end=new Date(TARGET_DATE);
+
+const dailyMessages=[
+"بحبك النهارده أكتر من امبارح",
+"وجودك أمان",
+"انتي اختياري كل يوم",
+"قلبي ارتاح ليكي"
+];
+document.getElementById("dailyMsg").innerText=
+dailyMessages[new Date().getDate()%dailyMessages.length];
+
+function update(){
+  const now=new Date();
+  let diff=end-now;
+
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff/3600000)%24;
+  const m=Math.floor(diff/60000)%60;
+  const s=Math.floor(diff/1000)%60;
+
+  dEl.innerText=d;
+  hEl.innerText=h;
+  mEl.innerText=m;
+  sEl.innerText=s;
+
+  const total=end-start;
+  const passed=Math.min(now-start,total);
+  bar.style.width=(passed/total*100)+"%";
+
+  if(now>=end){
+    status.innerText="🎉 We made it to March 17th!";
+    locked.style.display="none";
+    secretMsg.style.display="block";
+  }else{
+    status.innerText="Counting down to March 17, 2026 ❤️";
+  }
+}
+
+const dEl=document.getElementById("d");
+const hEl=document.getElementById("h");
+const mEl=document.getElementById("m");
+const sEl=document.getElementById("s");
+const bar=document.getElementById("bar");
+const status=document.getElementById("status");
+const locked=document.getElementById("locked");
+const secretMsg=document.getElementById("secretMsg");
+
+setInterval(update,1000);
+update();
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+function toggleMusic(){
+  const a=document.getElementById("song");
+  a.paused?a.play():a.pause();
+}
+// Custom cursor and floating hearts (disabled on touch / small screens)
+const cursor = document.getElementById("customCursor");
+const heartsContainer = document.getElementById("heartsContainer");
+const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || window.innerWidth < 700;
+
+if(!isTouch){
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+  });
+
+  
+  function createFloatingHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDuration = (Math.random() * 10 + 10) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 15000);
+  }
+
+  // initial burst and continuous spawn
+  for(let i = 0; i < 10; i++) setTimeout(createFloatingHeart, i * 300);
+  setInterval(createFloatingHeart, 800);
+} else {
+  // hide decorative elements on touch devices for performance and UX
+  cursor.style.display = 'none';
+  heartsContainer.style.display = 'none';
+}
+
+// Photo slider
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const totalSlides = slides.length;
+const dotsContainer = document.getElementById("sliderDots");
+
+// Create dots
+for(let i = 0; i < totalSlides; i++) {
+  const dot = document.createElement("span");
+  dot.className = "dot";
+  if(i === 0) dot.classList.add("active");
+  dot.onclick = () => goToSlide(i);
+  dotsContainer.appendChild(dot);
+}
+
+function updateSlider() {
+  const slider = document.getElementById("slider");
+  slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+  
+  document.querySelectorAll(".dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSlide);
+  });
+}
+
+function changeSlide(direction) {
+  currentSlide += direction;
+  if(currentSlide < 0) currentSlide = totalSlides - 1;
+  if(currentSlide >= totalSlides) currentSlide = 0;
+  updateSlider();
+}
+
+function goToSlide(index) {
+  currentSlide = index;
+  updateSlider();
+}
+
+// Auto-slide
+setInterval(() => {
+  changeSlide(1);
+}, 5000);
+
+</script>
+
+</body>
+</html>
